@@ -1,0 +1,44 @@
+{
+  "seed": 42,
+  "device": "cuda",
+  "data": {
+    "well_a": "data/train_well.csv",
+    "well_b": "data/test_well.csv",
+    "well_c": "data/external_well.csv",
+    "rename_map": {"Pseudo_Depth": "DEPTH", "RS": "R25"},
+    "log_cols": ["PE", "DEN", "AC", "GR", "R25", "CNL", "M2R1"],
+    "toc_col": "TOC",
+    "depth_col": "DEPTH"
+  },
+  "preprocess": {
+    "outlier_kmeans_clusters": 5,
+    "outlier_zscore_threshold": 3.0,
+    "rpca_max_iter": 50,
+    "rpca_tol": 1e-6,
+    "rpca_lambda": null,
+    "toc_alpha": 0.95,
+    "interp_kind": "cubic"
+  },
+  "model": {
+    "window": 11,
+    "channels": 64,
+    "sac_hidden": 256,
+    "stack_cells": 8
+  },
+  "train": {
+    "epochs": 120,
+    "traj_lr": 0.0003,
+    "traj_momentum": 0.9,
+    "sac_lr": 0.001,
+    "sac_gamma": 0.99,
+    "sac_tau": 0.01,
+    "sac_buffer": 200000,
+    "sac_batch": 256,
+    "sac_updates_per_epoch": 200,
+    "sac_warmup_random": 5000,
+    "target_entropy": -5.0,
+    "teacher_forcing_frac": 0.3,
+    "grad_clip": 5.0,
+    "save_dir": "outputs"
+  }
+}
